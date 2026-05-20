@@ -2,6 +2,12 @@
 // Make sure `npm run dev` is running first, then:
 //   npm run agent "draw a simple flowchart"
 
+/*
+The agent name serves as a unique identifier for a specific instance of the agent, enabling multi-tenancy.
+It ensures that different users aren't sharing the same Durable Object instance,
+allowing each user to have their own isolated agent session.
+*/
+
 const message = process.argv.slice(2).join(" ") || "draw a rectangle";
 const url = "ws://localhost:5173/agents/design-agent/test";
 

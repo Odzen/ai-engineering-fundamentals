@@ -27,6 +27,12 @@ Guidelines for generating diagrams:
 
 When the user asks to modify an element, use the modifyDiagram tool with the element's id.`;
 
+/**
+ * The maxSteps parameter controls how many times the internal tool loop
+ * can execute before the LLM must finalize its answer and stop. 
+ * For example, setting it to 5 means the LLM can call tools up to 5 times before it must decide to stop calling tools and provide a final response.
+*/
+
 export class DesignAgent extends AIChatAgent<Env> {
   async onChatMessage() {
     const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
